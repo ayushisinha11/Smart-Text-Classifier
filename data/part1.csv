@@ -1,0 +1,51 @@
+text,label
+"There is smoke coming from the server room",Safety
+"I smell gas near the canteen kitchen",Safety
+"The wire behind my desk is sparking",Safety
+"A student has fainted in the corridor",Safety
+"The fire exit on the second floor is blocked",Safety
+"Water is leaking onto the electrical panel",Safety
+"Someone is injured near the parking area",Safety
+"The fire alarm is ringing in the hostel",Safety
+"A ceiling fan is about to fall in room 12",Safety
+"There is broken glass all over the lab floor",Safety
+"A chemical bottle has spilled on the bench",Safety
+"I got an electric shock from the switchboard",Safety
+"The lift is stuck with two people inside",Safety
+"An unknown person is trying to enter the girls hostel",Safety
+"A snake was seen near the library entrance",Safety
+"The stair railing is loose and someone could fall",Safety
+"My friend burned her hand in the chemistry lab",Safety
+"The fire extinguisher in our block is empty",Safety
+"A tree branch has fallen across the walkway",Safety
+"Someone is following me near the back gate",Safety
+"The floor is wet and people keep slipping",Safety
+"There is a burning smell from the charging point",Safety
+"The emergency lights are not working on our floor",Safety
+"A window pane is cracked and may break anytime",Safety
+"Please send help, a person is not breathing",Safety
+"Why do electric wires spark?",Learning
+"Can you explain how a fire extinguisher works?",Learning
+"What are the steps of first aid for burns?",Learning
+"How can I prepare for my data structures exam?",Learning
+"Explain recursion with a simple example",Learning
+"What is the difference between a stack and a queue?",Learning
+"Where can I find notes on operating systems?",Learning
+"How does a smoke detector sense smoke?",Learning
+"I want to learn Python from the beginning",Learning
+"Can you help me understand binary search?",Learning
+"What topics are important for the DBMS exam?",Learning
+"How do I solve this probability question?",Learning
+"Suggest a good book for computer networks",Learning
+"What causes a gas leak to catch fire?",Learning
+"How is an electric shock different from a short circuit?",Learning
+"Please explain normalization in databases",Learning
+"What is the best way to revise before a test?",Learning
+"I am studying lab safety rules for my viva",Learning
+"How do I write a good project report?",Learning
+"Explain the working of a neural network",Learning
+"Which online course teaches web development well?",Learning
+"What does time complexity mean?",Learning
+"Can you quiz me on chemical safety symbols?",Learning
+"How do lifts stop safely when a cable breaks?",Learning
+"Can you explain how a binary search works?",Learning
