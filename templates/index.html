@@ -1,0 +1,27 @@
+<!doctype html>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Text Classifier</title>
+<style>
+  body { font-family: sans-serif; background: #f4f6f8; max-width: 520px;
+         margin: 40px auto; padding: 0 16px; }
+  textarea { width: 100%; box-sizing: border-box; padding: 12px;
+             border: 1px solid #ccc; border-radius: 8px; font: inherit; }
+  button { margin-top: 10px; padding: 10px 24px; border: 0;
+           border-radius: 8px; background: #2457c5; color: white; }
+  .result { margin-top: 20px; padding: 16px; border-radius: 8px; }
+  .spam { background: #fde2e2; color: #9b1c1c; }
+  .ham { background: #def7e5; color: #14532d; }
+</style>
+
+<h1>Smart Text Classifier</h1>
+<form method="post">
+  <textarea name="message" rows="5" placeholder="Paste a message here" required>{{ text }}</textarea>
+  <button>Check</button>
+</form>
+
+{% if label %}
+  <div class="result {{ label }}">
+    <b>{{ "Spam" if label == "spam" else "Not spam" }}</b><br>
+    Spam chance: {{ chance }}%
+  </div>
+{% endif %}
