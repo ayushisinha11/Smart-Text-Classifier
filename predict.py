@@ -3,9 +3,10 @@ import joblib
 model = joblib.load("model.joblib")
 
 while True:
-    text = input("Type a message (or q to quit): ")
-    if text == "q":
+    text = input("Type a message (or q to quit): ").strip()
+    if text.lower() == "q":
         break
-    label = model.predict([text])[0]
-    chance = model.predict_proba([text])[0][1]
-    print(label, "| spam chance:", round(chance * 100), "%")
+    if not text:
+        print("Please type something.")
+        continue
+    print("Label:", model.predict([text])[0])

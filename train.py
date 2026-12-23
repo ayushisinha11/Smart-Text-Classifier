@@ -17,8 +17,8 @@ model = make_pipeline(TfidfVectorizer(),
                       LogisticRegression(class_weight="balanced"))
 model.fit(X_train, y_train)
 
-predictions = model.predict(X_test)
-print(accuracy_score(y_test, predictions))
-print(classification_report(y_test, predictions))
+
+from metrics import show_metrics
+show_metrics(model, X_train, y_train, X_test, y_test)
 
 joblib.dump(model, "model.joblib")
