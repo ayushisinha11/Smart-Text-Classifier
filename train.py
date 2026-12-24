@@ -4,21 +4,19 @@ from sklearn.model_selection import train_test_split
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import make_pipeline
-from sklearn.metrics import accuracy_score, classification_report
+from metrics import show_metrics
 
-df = pd.read_csv("data/SMSSpamCollection", sep="\t",
-                 names=["label", "message"], quoting=3)
+df = pd.read_csv("data/data.csv")   # columns: text, label
 
 X_train, X_test, y_train, y_test = train_test_split(
-    df["message"], df["label"], test_size=0.2,
+    df["text"], df["label"], test_size=0.2,
     random_state=42, stratify=df["label"])
 
 model = make_pipeline(TfidfVectorizer(),
-                      LogisticRegression(class_weight="balanced"))
+                        LogisticRegression(max_iter=1000))
 model.fit(X_train, y_train)
 
 
-from metrics import show_metrics
 show_metrics(model, X_train, y_train, X_test, y_test)
 
 joblib.dump(model, "model.joblib")
