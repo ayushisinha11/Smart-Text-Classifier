@@ -11,3 +11,9 @@
 - Updated predict.py to handle empty input.
 - Tested both on the old spam data.
 - Learned:how to write metics.py and updated predict.py
+
+## 25 Dec 2026
+- Analysed 3 wrong predictions.
+- Tested predict.py on new messages and found an ambiguous one.
+- Learned: the model only knows words it saw in training, so new words can lead to wrong predictions.
+- Problem I faced: understanding why some messages were classified wrongly.

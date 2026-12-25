@@ -17,3 +17,15 @@ Why: "blood", "donation", "main", "hall" and "Wednesday" were never in the train
 
 ## Possible improvement
 Add more varied training messages and try ignoring common words. The model only knows words it saw in training.
+
+## Ambiguous example (limitation)
+"How do I report a fire?" was predicted as Learning. It can be read as a question to learn from or as a safety request, but the model gives only one label.
+
+## Unseen messages tried with predict.py
+| Message | Predicted |
+|---|---|
+| There is smoke in the corridor | Safety |
+| Can you explain how a queue works? | Learning |
+| My laptop is not connecting to the wifi | IT Support |
+| The office will be closed on Friday | General |
+| How do I report a fire? | Learning |
