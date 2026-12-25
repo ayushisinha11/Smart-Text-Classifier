@@ -13,6 +13,7 @@
 - Learned:how to write metics.py and updated predict.py
 
 ## 25 Dec 2026
+- Reviewed the pipeline and metrics (pending from 24 Dec).
 - Analysed 3 wrong predictions.
 - Tested predict.py on new messages and found an ambiguous one.
 - Learned: the model only knows words it saw in training, so new words can lead to wrong predictions.
