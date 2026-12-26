@@ -1,7 +1,7 @@
 # Smart Text Classifier
 
 Predicts the topic of a short message: Safety, Learning, IT Support or General.
-It uses TF-IDF + Logistic Regression (classical machine learning, not an LLM).
+It uses TF-IDF + Logistic Regression (classical machine learning, not an LLM), and compares it with Multinomial Naive Bayes.
 The dataset is synthetic text only.
 
 ## Setup
@@ -55,13 +55,12 @@ The two models disagreed on 3 of the 20 test messages:
 | Message | True | LR | NB | Why they differ |
 |---|---|---|---|---|
 | I got an electric shock from the switchboard | Safety | General | IT Support | Both are wrong. "switchboard" never appears in training and "electric" and "shock" appear only in Learning messages, so both models fall back on common words and land on different wrong classes. |
-| Tomorrow is a dress casual day for everyone | General | Safety | General | (fill in from your grep) |
-| Which online course teaches web development well? | Learning | Learning | General | (fill in from your grep) |
+| Tomorrow is a dress casual day for everyone | General | Safety | General | The only word the models saw in training is "tomorrow", in one General message; "casual" and "everyone" never appear in training. With so little evidence, the result depends on how each model treats common words. Naive Bayes stayed with General. Logistic Regression went to Safety, and the cause is not clear from the data. |
+| Which online course teaches web development well? | Learning | Learning | General | "online", "course", "teaches" and "web" never appear in the training messages ("websites" is a different word). The models had almost no matching words, and Logistic Regression got it right while Naive Bayes defaulted to General. The cause is not clear from the data. |
 
 Naive Bayes multiplies one probability per word for each class and treats the words as independent. Logistic Regression learns weights across all the words together, so it can rely more on a few strong words. When a message has few words the model knows, the two can choose differently.
 
 Both models scored the same, and each was right on one of the messages they disagreed about. With only 20 test messages, this is too small a difference to say that either model is better.
-
 
 ## Three lessons learned
 1. Training accuracy of 1.00 only shows that the model memorised the 80 training messages. The test score of 0.75 is the honest result.
