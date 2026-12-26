@@ -27,3 +27,13 @@
 ## Questions I still have
 - How could I add more IT Support vocabulary without just copying messages?
 - When do the Naive Bayes predictions differ from Logistic Regression?
+
+## 26 Dec
+- Wrote `test_unseen.py`, which loads `model.joblib` and runs new messages through it with the expected label next to each one.
+- Result: 6 of 6 unseen messages were correct, including the password pair. "Please reset my account password" was IT Support and "Remember to lock the cupboard with your password sheet" was General.
+- Lesson: this sample is small and easy, because the messages use words the model has seen. It doesn't prove the model is better than the 0.75 score on the 20-message test set, so I shouldn't claim that.
+- Plan: add harder messages (words not in the data, a typo, an ambiguous message) and record which ones fail as limitations.
+- Learned that a terminal can add stray characters when pasting a command, so it's safer to type commands by hand.
+
+## Questions I still have
+- Why will Naive Bayes predict differently from Logistic Regression on some messages?
