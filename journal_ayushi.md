@@ -18,3 +18,10 @@
 - Tested predict.py on new messages and found an ambiguous one.
 - Learned: the model only knows words it saw in training, so new words can lead to wrong predictions.
 - Problem I faced: understanding why some messages were classified wrongly.
+
+## 26 Dec 2026
+- Merged my teammate's Naive Bayes code and ran it.
+- Wrote the Naive Bayes vs Logistic Regression comparison.
+- Reviewed the Naive Bayes code.
+- Learned: two models can have the same accuracy but make different mistakes.
+- Problem I faced: understanding why the models gave different answers.
