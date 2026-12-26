@@ -35,6 +35,34 @@ pip install -r requirements.txt
 ### Limitation
 "There is a blood donation drive in the main hall on Wednesday" is labelled General, but the model predicted Safety. A person could label it either way, so a message like this will always be unreliable.
 
+## Unseen tests
+
+I wrote 6 new messages that are not in the dataset, with the label I expected for each one. The model got 6 of 6 correct, including a similar-word pair about "password": "Please reset my account password" was predicted as IT Support, and "Remember to lock the cupboard with your password sheet" was predicted as General.
+
+This is a small, easy sample made of words the model has seen, so it does not replace the test-set score of 0.75.
+
+## Naive Bayes comparison
+
+Both models use the same TF-IDF features and the same 80/20 split (random_state=42).
+
+| Model | Test accuracy |
+|---|---|
+| Logistic Regression | 0.75 (15/20) |
+| Multinomial Naive Bayes | 0.75 (15/20) |
+
+The two models disagreed on 3 of the 20 test messages:
+
+| Message | True | LR | NB | Why they differ |
+|---|---|---|---|---|
+| I got an electric shock from the switchboard | Safety | General | IT Support | Both are wrong. "switchboard" never appears in training and "electric" and "shock" appear only in Learning messages, so both models fall back on common words and land on different wrong classes. |
+| Tomorrow is a dress casual day for everyone | General | Safety | General | (fill in from your grep) |
+| Which online course teaches web development well? | Learning | Learning | General | (fill in from your grep) |
+
+Naive Bayes multiplies one probability per word for each class and treats the words as independent. Logistic Regression learns weights across all the words together, so it can rely more on a few strong words. When a message has few words the model knows, the two can choose differently.
+
+Both models scored the same, and each was right on one of the messages they disagreed about. With only 20 test messages, this is too small a difference to say that either model is better.
+
+
 ## Three lessons learned
 1. Training accuracy of 1.00 only shows that the model memorised the 80 training messages. The test score of 0.75 is the honest result.
 2. With only 20 test messages, one mistake changes a class score a lot, so the numbers are rough.
