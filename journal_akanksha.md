@@ -34,6 +34,6 @@
 - Lesson: this sample is small and easy, because the messages use words the model has seen. It doesn't prove the model is better than the 0.75 score on the 20-message test set, so I shouldn't claim that.
 - Plan: add harder messages (words not in the data, a typo, an ambiguous message) and record which ones fail as limitations.
 - Learned that a terminal can add stray characters when pasting a command, so it's safer to type commands by hand.
-
+- Ran Naive Bayes: both models scored 0.75 but disagreed on 3 of 20 messages
 ## Questions I still have
 - Why will Naive Bayes predict differently from Logistic Regression on some messages?
