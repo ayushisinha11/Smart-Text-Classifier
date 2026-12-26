@@ -1,4 +1,5 @@
 venv/
 .venv/
 .env
-model.joblib
+model.joblib__pycache__/
+*.joblib
