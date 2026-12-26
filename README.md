@@ -12,14 +12,36 @@ pip install -r requirements.txt
 ```
 
 ## Run
-(Ayushi: add the exact commands for train.py, predict.py and app.py)
+Run these after setup, in the project folder. Run `train.py` first, because it saves the model the others use.
+
+```bash
+python train.py       # train and print results
+python predict.py     # type a message, q to quit
+python app.py         # web page at http://127.0.0.1:5000
+```
+
+In PowerShell, activate with `.venv\Scripts\activate`.
 
 ## Test results
 - Training accuracy: 1.00 (80 messages)
 - Test accuracy: 0.75 (20 messages, 5 per class)
 - The model mostly confuses General and Safety messages.
 
-(Ayushi: add the confusion matrix and per-class precision and recall from metrics.py)
+| Class | Precision | Recall |
+|---|---|---|
+| General | 0.60 | 0.60 |
+| IT Support | 1.00 | 0.80 |
+| Learning | 1.00 | 0.80 |
+| Safety | 0.57 | 0.80 |
+
+Confusion matrix (rows = true, columns = predicted: General, IT Support, Learning, Safety):
+
+```
+[[3 0 0 2]
+ [0 4 0 1]
+ [1 0 4 0]
+ [1 0 0 4]]
+```
 
 ## Error analysis
 
@@ -28,9 +50,8 @@ pip install -r requirements.txt
 | I want to learn Python from the beginning | Learning | General | The words "learn" and "python" appear in only this one message in the whole dataset, so the model never saw them in training. Learning messages in the data are mostly questions ("How...", "What...", "Explain..."), and this is a statement made of common words, so it fell to General. |
 | I got an electric shock from the switchboard | Safety | General | "switchboard" never appears in training. "electric" and "shock" appear in the data only in Learning questions ("Why do electric wires spark?", "How is an electric shock different from a short circuit?"), and other Safety messages use "electrical", which TF-IDF treats as a different word. So there was no Safety evidence to match. |
 | The scanner in the admin office is not responding | IT Support | Safety | The words "scanner" and "admin" never appear elsewhere in the dataset, so the model ignored them. What it could use was the sentence shape. Many Safety messages report faulty equipment in a place ("The emergency lights are not working on our floor", "The fire exit on the second floor is blocked"), and this message has the same pattern. The topic is IT, but the wording matches Safety. |
-| (Ayushi's case 1) | | | |
-| (Ayushi's case 2) | | | |
-| (Ayushi's case 3) | | | |
+| There is a blood donation drive in the main hall on Wednesday | General | Safety | The words "blood", "donation", "main", "hall" and "Wednesday" were never seen in training, so the model ignored them. Common words like "is" and "there" pushed it to Safety, probably because many Safety messages use "There is". |
+| Tomorrow is a dress casual day for everyone | General | Safety | Important words like "casual" and "everyone" were never seen in training. With very few useful clues, the model relied on common words and picked Safety instead of General. |
 
 ### Limitation
 "There is a blood donation drive in the main hall on Wednesday" is labelled General, but the model predicted Safety. A person could label it either way, so a message like this will always be unreliable.
